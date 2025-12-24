@@ -1,72 +1,111 @@
-/* 搜索栏 */
+/* 全局容器 */
+.home-container {
+  width: 100%;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 顶部搜索栏 */
 .search-bar {
   display: flex;
   align-items: center;
-  padding: 20rpx;
-  background: #fff;
-  margin: 20rpx;
-  border-radius: 40rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  padding: 10rpx 20rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
 }
-
-.search-icon {
-  margin-right: 12rpx;
-  font-size: 32rpx;
-}
-
-.search-text {
-  color: #999;
-  font-size: 28rpx;
-}
-
-/* 分类标签 */
-.category-scroll {
-  white-space: nowrap;
-  padding: 0 20rpx 20rpx;
-}
-
-.category-item {
-  display: inline-block;
-  padding: 16rpx 32rpx;
-  margin-right: 20rpx;
-  background: #fff;
-  border-radius: 40rpx;
-  font-size: 26rpx;
-  color: #666;
-}
-
-.category-item.active {
-  background: #e64340;
-  color: #fff;
-}
-
-/* 上传按钮 */
-.upload-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20rpx;
-  margin: 20rpx;
-  background: #fff;
-  border-radius: 16rpx;
-  color: #e64340;
-  font-size: 28rpx;
-  border: 2rpx dashed #e64340;
-}
-
-.upload-icon {
-  font-size: 40rpx;
-  margin-right: 12rpx;
-}
-
-/* 菜品列表 */
-.dish-list {
-  height: calc(100vh - 380rpx);
+.search-input {
+  flex: 1;
+  height: 60rpx;
+  line-height: 60rpx;
   padding: 0 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+}
+.search-btn {
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  color: #ff4e00;
+  font-weight: 500;
 }
 
-.dish-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20rpx;
+/* 主体布局 */
+.main-layout {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 80rpx);
+}
+
+/* 左侧分类栏 */
+.category-list {
+  width: 180rpx;
+  background-color: #f8f8f8;
+}
+.category-item {
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 28rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.category-item.active {
+  background-color: #fff;
+  color: #ff4e00;
+  font-weight: 600;
+  border-left: 4rpx solid #ff4e00;
+}
+
+/* 右侧商品列表 */
+.goods-list {
+  flex: 1;
+  padding: 10rpx;
+}
+.goods-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 10rpx 0;
+  color: #333;
+}
+.goods-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.goods-item {
+  width: 48%;
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 10rpx;
+  margin-bottom: 20rpx;
+}
+.goods-img {
+  width: 100%;
+  height: 200rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+.goods-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.goods-price {
+  font-size: 30rpx;
+  color: #ff4e00;
+  font-weight: 600;
+}
+.goods-add-btn {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  background-color: #ff4e00;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 32rpx;
+  margin-left: auto;
+  margin-top: 10rpx;
 }

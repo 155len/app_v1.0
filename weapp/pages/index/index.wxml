@@ -1,48 +1,53 @@
-<!-- 搜索栏 -->
-<view class="search-bar" bindtap="goToSearch">
-  <text class="search-icon">🔍</text>
-  <text class="search-text">搜索菜品</text>
+<view class="home-container">
+  <!-- 顶部搜索栏（模仿美团） -->
+  <view class="search-bar">
+    <input placeholder="搜索菜品/商家" class="search-input" />
+    <view class="search-btn">搜索</view>
+  </view>
+
+  <!-- 主体布局：左分类 + 右商品 -->
+  <view class="main-layout">
+    <!-- 左侧分类栏（可滚动） -->
+    <scroll-view
+      class="category-list"
+      scroll-y
+      scroll-with-animation
+      style="height: {{windowHeight - 60}}px;"
+    >
+      <view
+        class="category-item {{activeCategory === item.id ? 'active' : ''}}"
+        wx:for="{{categoryList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="switchCategory"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品列表（可滚动） -->
+    <scroll-view
+      class="goods-list"
+      scroll-y
+      style="height: {{windowHeight - 60}}px;"
+    >
+      <!-- 商品分类标题（美团样式） -->
+      <view class="goods-title">{{activeCategoryName}}</view>
+
+      <!-- 商品网格（2列） -->
+      <view class="goods-grid">
+        <view class="goods-item" wx:for="{{currentGoodsList}}" wx:key="id">
+          <!-- 商品图片（适配nginx代理路径） -->
+          <image
+            class="goods-img"
+            src="http://192.168.1.74:9903{{item.image}}"
+            mode="aspectFill"
+          />
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-price">¥{{item.price}}</view>
+          <view class="goods-add-btn" bindtap="addCart">+</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
 </view>
-
-<!-- 分类标签 -->
-<scroll-view class="category-scroll" scroll-x>
-  <view class="category-item {{currentCategory === 'all' ? 'active' : ''}}" 
-        bindtap="switchCategory" data-category="all">
-    全部
-  </view>
-  <block wx:for="{{categories}}" wx:key="value">
-    <view class="category-item {{currentCategory === item.value ? 'active' : ''}}" 
-          bindtap="switchCategory" data-category="{{item.value}}">
-      {{item.label}}
-    </view>
-  </block>
-</scroll-view>
-
-<!-- 上传按钮 -->
-<view class="upload-btn" bindtap="uploadDish">
-  <text class="upload-icon">+</text>
-  <text>上传菜品</text>
-</view>
-
-<!-- 菜品列表 -->
-<scroll-view class="dish-list" scroll-y bindscrolltolower="loadMore">
-  <view class="dish-grid">
-    <block wx:for="{{dishes}}" wx:key="id">
-      <dish-card dish="{{item}}" bind:add-to-cart="addToCart" />
-    </block>
-  </view>
-  
-  <!-- 空状态 -->
-  <view class="empty-state" wx:if="{{!dishes.length && !isLoading}}">
-    <text class="empty-icon">🍽️</text>
-    <text class="empty-text">暂无菜品，点击上方上传吧～</text>
-  </view>
-  
-  <!-- 加载状态 -->
-  <view class="loading" wx:if="{{isLoading}}">
-    <text>加载中...</text>
-  </view>
-</scroll-view>
-
-<!-- 购物车悬浮球 -->
-<cart-float cart-count="{{cartCount}}" bind:tap="goToCart" />

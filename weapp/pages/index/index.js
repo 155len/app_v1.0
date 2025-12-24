@@ -1,164 +1,81 @@
-import { getDishes, addToCart } from '../../utils/api';
-import { getCartList } from '../../utils/api';
-
 Page({
   data: {
-    dishes: [],
-    categories: [
-      { value: 'chinese', label: '中餐' },
-      { value: 'western', label: '西餐' },
-      { value: 'drink', label: '饮品' },
-      { value: 'snack', label: '小吃' },
-      { value: 'dessert', label: '甜品' }
-    ],
-    currentCategory: 'all',
-    page: 1,
-    isLoading: false,
-    hasMore: true,
-    cartCount: 0
+    windowHeight: 0, // 屏幕高度（适配scroll-view）
+    categoryList: [], // 全部分类
+    activeCategory: 0, // 当前选中分类ID
+    activeCategoryName: "", // 当前选中分类名称
+    currentGoodsList: [] // 当前分类下的商品
   },
 
-  onShow() {
-    this.loadDishes();
-    this.loadCartCount();
+  onLoad() {
+    // 获取屏幕高度（适配scroll-view高度）
+    const systemInfo = wx.getSystemInfoSync();
+    this.setData({ windowHeight: systemInfo.windowHeight });
+
+    // 模拟分类和商品数据（实际项目替换为接口请求）
+    this.initData();
   },
 
-  // 加载菜品
-  async loadDishes(reset = true) {
-    if (this.data.isLoading) return;
-    
-    this.setData({ isLoading: true });
-    
-    try {
-      const params = {};
-      if (this.data.currentCategory !== 'all') {
-        params.category = this.data.currentCategory;
-      }
-      if (!reset) {
-        params.page = this.data.page;
-      }
+  // 初始化分类和商品数据
+  initData() {
+    // 分类列表（示例）
+    const categoryList = [
+      { id: 1, name: "热销榜" },
+      { id: 2, name: "主食" },
+      { id: 3, name: "饮品" },
+      { id: 4, name: "小吃" },
+      { id: 5, name: "甜品" }
+    ];
 
-      const res = await getDishes(params);
-      const newDishes = reset ? res.results || res : [...this.data.dishes, ...(res.results || res)];
-      
-      this.setData({
-        dishes: newDishes,
-        page: reset ? 1 : this.data.page + 1,
-        hasMore: res.next ? true : false
-      });
-    } catch (err) {
-      wx.showToast({
-        title: '加载失败',
-        icon: 'none'
-      });
-    } finally {
-      this.setData({ isLoading: false });
-    }
+    // 商品列表（示例，image路径对应nginx代理地址）
+    const goodsList = [
+      { id: 101, name: "经典牛肉饭", price: 28.8, image: "/media/dishes/Jdd4qq6tr5Ac15ff60512c62b35f08a6cc0db4e211c8.png", categoryId: 1 },
+      { id: 102, name: "冰镇可乐", price: 3.5, image: "/media/dishes/drink_cola.png", categoryId: 3 },
+      { id: 103, name: "黄金炸薯条", price: 8.9, image: "/media/dishes/snack_fries.png", categoryId: 4 },
+      { id: 104, name: "番茄鸡蛋面", price: 15.8, image: "/media/dishes/noodle_tomato.png", categoryId: 2 },
+      { id: 105, name: "芒果布丁", price: 9.9, image: "/media/dishes/dessert_pudding.png", categoryId: 5 }
+    ];
+
+    // 默认选中第一个分类
+    const defaultCategory = categoryList[0];
+    this.setData({
+      categoryList,
+      activeCategory: defaultCategory.id,
+      activeCategoryName: defaultCategory.name,
+      // 筛选默认分类下的商品
+      currentGoodsList: goodsList.filter(item => item.categoryId === defaultCategory.id)
+    });
   },
 
   // 切换分类
   switchCategory(e) {
-    const category = e.currentTarget.dataset.category;
+    const categoryId = e.currentTarget.dataset.id;
+    const categoryItem = this.data.categoryList.find(item => item.id === categoryId);
+
+    // 模拟商品筛选（实际替换为接口请求）
+    const goodsList = [
+      { id: 101, name: "经典牛肉饭", price: 28.8, image: "/media/dishes/Jdd4qq6tr5Ac15ff60512c62b35f08a6cc0db4e211c8.png", categoryId: 1 },
+      { id: 102, name: "冰镇可乐", price: 3.5, image: "/media/dishes/drink_cola.png", categoryId: 3 },
+      { id: 103, name: "黄金炸薯条", price: 8.9, image: "/media/dishes/snack_fries.png", categoryId: 4 },
+      { id: 104, name: "番茄鸡蛋面", price: 15.8, image: "/media/dishes/noodle_tomato.png", categoryId: 2 },
+      { id: 105, name: "芒果布丁", price: 9.9, image: "/media/dishes/dessert_pudding.png", categoryId: 5 }
+    ];
+
     this.setData({
-      currentCategory: category,
-      page: 1
-    });
-    this.loadDishes();
-  },
-
-  // 搜索
-  goToSearch() {
-    wx.navigateTo({
-      url: '/pages/search/search'
+      activeCategory: categoryId,
+      activeCategoryName: categoryItem.name,
+      currentGoodsList: goodsList.filter(item => item.categoryId === categoryId)
     });
   },
 
-  // 上传菜品
-  uploadDish() {
-    wx.navigateTo({
-      url: '/pages/dish-upload/dish-upload'
-    });
+  // 加入购物车（示例）
+  addCart() {
+    wx.showToast({ title: "加入购物车成功", icon: "success" });
   },
 
-  // 添加到购物车
-  async addToCart(e) {
-    const { dishId } = e.detail;
-    
-    wx.showLoading({
-      title: '添加中...',
-      mask: true
-    });
-
-    try {
-      // 显示数量选择弹窗
-      const quantity = await this.showQuantityModal();
-      if (!quantity) {
-        wx.hideLoading();
-        return;
-      }
-
-      await addToCart(dishId, quantity);
-      
-      wx.showToast({
-        title: '已加入购物车',
-        icon: 'success'
-      });
-      
-      this.loadCartCount();
-    } catch (err) {
-      wx.showToast({
-        title: err.message || '添加失败',
-        icon: 'none'
-      });
-    } finally {
-      wx.hideLoading();
-    }
-  },
-
-  // 显示数量选择弹窗
-  showQuantityModal() {
-    return new Promise((resolve) => {
-      wx.showModal({
-        title: '选择数量',
-        editable: true,
-        placeholderText: '请输入数量',
-        success: (res) => {
-          if (res.confirm && res.content) {
-            const quantity = parseInt(res.content);
-            if (quantity > 0) {
-              resolve(quantity);
-            } else {
-              wx.showToast({
-                title: '请输入有效数量',
-                icon: 'none'
-              });
-              resolve(0);
-            }
-          } else {
-            resolve(0);
-          }
-        }
-      });
-    });
-  },
-
-  // 加载购物车数量
-  async loadCartCount() {
-    const count = await getApp().getCartCount();
-    this.setData({ cartCount: count });
-  },
-
-  // 前往购物车
-  goToCart() {
-    wx.navigateTo({
-      url: '/pages/cart/cart'
-    });
-  },
-
-  // 加载更多
-  loadMore() {
-    if (this.data.hasMore && !this.data.isLoading) {
-      this.loadDishes(false);
-    }
+  // 下拉刷新
+  onPullDownRefresh() {
+    this.initData();
+    wx.stopPullDownRefresh();
   }
 });
