@@ -3,7 +3,7 @@ App({
     userInfo: null,
     hasUserInfo: false,
     token: null,
-    apiBaseUrl: 'http://localhost:8000/api', // 修改为实际后端地址
+    apiBaseUrl: 'http://192.168.1.74:6006/api', // 修改为实际后端地址
     partner: null
   },
 

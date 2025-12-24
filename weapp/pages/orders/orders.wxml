@@ -1,31 +1,48 @@
-<view class="container">
-  <scroll-view scroll-y style="height: 100vh;">
-    <view class="order-list">
-      <block wx:for="{{orders}}" wx:key="id">
-        <view class="order-item" bindtap="goToDetail" data-id="{{item.id}}">
-          <view class="order-header">
-            <text class="order-no">订单号：{{item.order_no}}</text>
-            <text class="order-status">{{item.status_text}}</text>
-          </view>
-          
-          <view class="order-items">
-            <text class="items-summary">{{item.items.length}}件商品</text>
-            <text class="order-amount price">¥{{item.total_amount}}</text>
-          </view>
-          
-          <view class="order-time">{{item.create_time}}</view>
-          
-          <view class="order-actions" wx:if="{{item.status === 'pending'}}">
-            <button class="btn-complete" bindtap="completeOrder" data-id="{{item.id}}" catchtap="stopPropagation">完成订单</button>
+<view class="orders-container">
+  <!-- 订单列表容器 -->
+  <scroll-view 
+    class="orders-scroll" 
+    scroll-y 
+    style="height: 100vh;"
+    refresher-enabled="true"
+    bindrefresherrefresh="loadOrders"
+    refresher-triggered="{{isLoading}}"
+  >
+    <!-- 加载中状态 -->
+    <view wx:if="{{isLoading}}" class="loading-container">
+      <van-loading type="spinner" size="24px" />
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 订单列表 -->
+    <view wx:elif="{{orders.length > 0}}" class="orders-list">
+      <view class="order-item" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}">
+        <!-- 订单头部 -->
+        <view class="order-header" bindtap="goToDetail">
+          <view class="order-id">订单编号：{{item.id}}</view>
+          <view class="order-status {{item.status === 'completed' ? 'status-completed' : 'status-pending'}}">
+            {{item.status === 'completed' ? '已完成' : '待处理'}}
           </view>
         </view>
-      </block>
-      
-      <!-- 空状态 -->
-      <view class="empty-state" wx:if="{{!orders.length && !isLoading}}">
-        <text class="empty-icon">📋</text>
-        <text class="empty-text">暂无订单记录</text>
+
+        <!-- 订单操作按钮 -->
+        <view class="order-actions" catchtap="stopPropagation">
+          <button 
+            wx:if="{{item.status !== 'completed'}}" 
+            class="complete-btn" 
+            bindtap="completeOrder"
+            data-id="{{item.id}}"
+          >
+            标记完成
+          </button>
+        </view>
       </view>
-    </scroll-view>
+    </view>
+
+    <!-- 空订单状态 -->
+    <view wx:else class="empty-container">
+      <image class="empty-img" src="/images/empty-order.png" mode="widthFix" />
+      <text class="empty-text">暂无订单记录</text>
+    </view>
   </scroll-view>
 </view>

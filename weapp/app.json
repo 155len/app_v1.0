@@ -27,26 +27,26 @@
       {
         "pagePath": "pages/index/index",
         "text": "点餐",
-        "iconPath": "images/tab_home.png",
-        "selectedIconPath": "images/tab_home_active.png"
+        "iconPath": "images/test.png",
+        "selectedIconPath": "images/test.png"
       },
       {
         "pagePath": "pages/orders/orders",
         "text": "订单",
-        "iconPath": "images/tab_orders.png",
-        "selectedIconPath": "images/tab_orders_active.png"
+        "iconPath": "images/test.png",
+        "selectedIconPath": "images/test.png"
       },
       {
         "pagePath": "pages/memos/memos",
         "text": "备忘",
-        "iconPath": "images/tab_memo.png",
-        "selectedIconPath": "images/tab_memo_active.png"
+        "iconPath": "images/test.png",
+        "selectedIconPath": "images/test.png"
       },
       {
         "pagePath": "pages/user/user",
         "text": "我的",
-        "iconPath": "images/tab_user.png",
-        "selectedIconPath": "images/tab_user_active.png"
+        "iconPath": "images/test.png",
+        "selectedIconPath": "images/test.png"
       }
     ]
   },
@@ -57,8 +57,8 @@
   },
   "requiredBackgroundModes": ["audio", "location"],
   "usingComponents": {
-    "dish-card": "/components/dish-card/dish-card",
-    "cart-float": "/components/cart-float/cart-float",
-    "memo-reminder": "/components/memo-reminder/memo-reminder"
+    "dish-card": "components/dish-card/dish-card",
+    "cart-float": "components/cart-float/cart-float",
+    "memo-reminder": "components/memo-reminder/memo-reminder"
   }
 }
