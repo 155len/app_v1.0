@@ -1,0 +1,44 @@
+.dish-card {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.dish-image {
+  width: 100%;
+  height: 200rpx;
+}
+
+.dish-info {
+  padding: 20rpx;
+}
+
+.dish-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dish-price {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.dish-actions {
+  padding: 0 20rpx 20rpx;
+}
+
+.btn-add {
+  width: 100%;
+  background: #e64340;
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}

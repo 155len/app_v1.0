@@ -1,0 +1,31 @@
+.reminder-setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.label {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+switch {
+  transform: scale(1.2);
+}
+
+.time-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 20rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  margin-top: 20rpx;
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: #999;
+}

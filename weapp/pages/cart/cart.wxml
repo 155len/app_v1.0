@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- 购物车列表 -->
+  <view class="cart-list">
+    <block wx:for="{{cartItems}}" wx:key="id">
+      <view class="cart-item">
+        <image class="dish-image" src="{{item.dish_info.image_url}}" mode="aspectFill" />
+        
+        <view class="item-info">
+          <view class="dish-name">{{item.dish_info.name}}</view>
+          <view class="dish-price price">¥{{item.dish_info.price}}</view>
+          <view class="dish-note" wx:if="{{item.note}}">{{item.note}}</view>
+        </view>
+        
+        <view class="item-controls">
+          <view class="quantity-control">
+            <button class="btn-minus" bindtap="changeQuantity" 
+                    data-id="{{item.id}}" data-action="minus">-</button>
+            <text class="quantity">{{item.quantity}}</text>
+            <button class="btn-plus" bindtap="changeQuantity" 
+                    data-id="{{item.id}}" data-action="plus">+</button>
+          </view>
+          <button class="btn-delete" bindtap="deleteItem" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!cartItems.length}}">
+      <text class="empty-icon">🛒</text>
+      <text class="empty-text">购物车是空的</text>
+      <button class="btn-primary" bindtap="goToMenu">去点餐</button>
+    </view>
+  </view>
+</view>
+
+<!-- 结算栏 -->
+<view class="checkout-bar" wx:if="{{cartItems.length}}">
+  <view class="total-info">
+    <text>合计：</text>
+    <text class="total-price price">¥{{totalPrice}}</text>
+  </view>
+  <button class="btn-checkout" bindtap="checkout">去结算</button>
+</view>

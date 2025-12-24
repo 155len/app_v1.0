@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 当前状态 -->
+  <view class="status-card card">
+    <view wx:if="{{partner}}">
+      <image class="partner-avatar" src="{{partner.avatar_url}}" mode="aspectFill" />
+      <view class="partner-info">
+        <text class="partner-nickname">{{partner.nickname}}</text>
+        <text class="status-text">配对成功</text>
+      </view>
+    </view>
+    <view wx:else>
+      <text class="status-icon">💕</text>
+      <text class="status-text">你还未与TA配对</text>
+    </view>
+  </view>
+
+  <!-- 配对操作 -->
+  <view class="actions-card card" wx:if="{{!partner}}">
+    <view class="action-section">
+      <text class="section-title">我的邀请码</text>
+      <view class="invite-code" bindlongpress="copyInviteCode">
+        <text>{{inviteCode}}</text>
+        <text class="copy-tips">长按复制</text>
+      </view>
+    </view>
+    
+    <view class="divider"></view>
+    
+    <view class="action-section">
+      <text class="section-title">输入对方邀请码</text>
+      <view class="input-group">
+        <input 
+          class="input" 
+          placeholder="请输入邀请码" 
+          value="{{inputInviteCode}}"
+          bindinput="onInputInviteCode" />
+        <button class="btn-bind" bindtap="bindPartner">配对</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 解除配对 -->
+  <button wx:if="{{partner}}" class="btn-unbind" bindtap="unbindPartner">解除配对</button>
+</view>

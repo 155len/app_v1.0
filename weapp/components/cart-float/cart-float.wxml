@@ -1,0 +1,4 @@
+<view class="cart-float" bindtap="onTap">
+  <view class="cart-icon">🛒</view>
+  <view class="cart-count" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+</view>

@@ -1,0 +1,72 @@
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.search-icon {
+  margin-right: 12rpx;
+  font-size: 32rpx;
+}
+
+.search-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 分类标签 */
+.category-scroll {
+  white-space: nowrap;
+  padding: 0 20rpx 20rpx;
+}
+
+.category-item {
+  display: inline-block;
+  padding: 16rpx 32rpx;
+  margin-right: 20rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.category-item.active {
+  background: #e64340;
+  color: #fff;
+}
+
+/* 上传按钮 */
+.upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  margin: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  color: #e64340;
+  font-size: 28rpx;
+  border: 2rpx dashed #e64340;
+}
+
+.upload-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+/* 菜品列表 */
+.dish-list {
+  height: calc(100vh - 380rpx);
+  padding: 0 20rpx;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}

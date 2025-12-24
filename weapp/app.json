@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/cart/cart",
+    "pages/orders/orders",
+    "pages/order-detail/order-detail",
+    "pages/memos/memos",
+    "pages/memo-add/memo-add",
+    "pages/user/user",
+    "pages/partner/partner",
+    "pages/dish-upload/dish-upload",
+    "pages/search/search"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "SweetOrder",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#e64340",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "点餐",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/tab_orders.png",
+        "selectedIconPath": "images/tab_orders_active.png"
+      },
+      {
+        "pagePath": "pages/memos/memos",
+        "text": "备忘",
+        "iconPath": "images/tab_memo.png",
+        "selectedIconPath": "images/tab_memo_active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "images/tab_user.png",
+        "selectedIconPath": "images/tab_user_active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    }
+  },
+  "requiredBackgroundModes": ["audio", "location"],
+  "usingComponents": {
+    "dish-card": "/components/dish-card/dish-card",
+    "cart-float": "/components/cart-float/cart-float",
+    "memo-reminder": "/components/memo-reminder/memo-reminder"
+  }
+}

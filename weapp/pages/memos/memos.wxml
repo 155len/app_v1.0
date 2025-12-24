@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- 添加按钮 -->
+  <view class="add-memo-btn" bindtap="addMemo">
+    <text class="add-icon">+</text>
+    <text>添加备忘</text>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-bar">
+    <view class="filter-item {{currentFilter === 'all' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-filter="all">全部</view>
+    <view class="filter-item {{currentFilter === 'shopping' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-filter="shopping">采购</view>
+    <view class="filter-item {{currentFilter === 'travel' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-filter="travel">出行</view>
+    <view class="filter-item {{currentFilter === 'pending' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-filter="pending">待办</view>
+  </view>
+
+  <!-- 备忘录列表 -->
+  <scroll-view scroll-y style="height: calc(100vh - 200rpx);">
+    <view class="memo-list">
+      <block wx:for="{{memos}}" wx:key="id">
+        <view class="memo-item {{item.is_completed ? 'completed' : ''}}" 
+              bindtap="toggleComplete" data-id="{{item.id}}">
+          <!-- 左侧内容 -->
+          <view class="memo-content">
+            <view class="memo-text">{{item.content}}</view>
+            <view class="memo-meta">
+              <text class="tag tag-{{item.priority}}">{{item.priority_text}}</text>
+              <text class="tag">{{item.category_text}}</text>
+              <text class="time" wx:if="{{item.reminder_time}}">{{item.reminder_time}}</text>
+            </view>
+          </view>
+          
+          <!-- 右侧操作 -->
+          <view class="memo-actions" catchtap="stopPropagation">
+            <checkbox value="{{item.id}}" checked="{{item.is_completed}}" />
+            <text class="btn-edit" bindtap="editMemo" data-id="{{item.id}}">编辑</text>
+            <text class="btn-delete" bindtap="deleteMemo" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </block>
+      
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{!memos.length && !isLoading}}">
+        <text class="empty-icon">📝</text>
+        <text class="empty-text">暂无备忘事项</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

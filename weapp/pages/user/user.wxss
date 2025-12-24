@@ -1,0 +1,93 @@
+.user-header {
+  display: flex;
+  align-items: center;
+  padding: 40rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.nickname {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.partner-status {
+  font-size: 26rpx;
+  color: #e64340;
+}
+
+.partner-status.none {
+  color: #999;
+}
+
+.partner-name {
+  font-weight: bold;
+}
+
+.menu-list {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  width: 50rpx;
+  text-align: center;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 32rpx;
+}
+
+.menu-arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.btn-login, .btn-logout {
+  width: 100%;
+  margin-top: 40rpx;
+  padding: 24rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.btn-login {
+  background: #07c160;
+  color: #fff;
+}
+
+.btn-logout {
+  background: #fff;
+  color: #e64340;
+  border: 1rpx solid #e64340;
+}

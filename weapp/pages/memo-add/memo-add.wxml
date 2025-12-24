@@ -1,0 +1,57 @@
+<view class="container">
+  <form bindsubmit="saveMemo">
+    <!-- 内容输入 -->
+    <view class="form-group">
+      <view class="label">备忘内容 *</view>
+      <textarea 
+        name="content" 
+        placeholder="请输入备忘内容，如：买晚餐食材、带雨伞等"
+        value="{{formData.content}}"
+        maxlength="200"
+        required />
+    </view>
+
+    <!-- 分类选择 -->
+    <view class="form-group">
+      <view class="label">分类</view>
+      <picker name="category" value="{{categoryIndex}}" range="{{categories}}" range-key="label" bindchange="changeCategory">
+        <view class="picker">
+          {{categories[categoryIndex].label}} <text class="arrow">▶</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 优先级 -->
+    <view class="form-group">
+      <view class="label">优先级</view>
+      <radio-group name="priority" class="radio-group" bindchange="changePriority">
+        <label wx:for="{{priorities}}" wx:key="value">
+          <radio value="{{item.value}}" checked="{{item.value === formData.priority}}" />
+          <text>{{item.label}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 提醒时间 -->
+    <view class="form-group">
+      <view class="label">提醒时间</view>
+      <picker name="reminder_time" mode="datetime" value="{{formData.reminder_time}}" bindchange="changeReminderTime">
+        <view class="picker">
+          {{formData.reminder_time || '不提醒'}} <text class="arrow">▶</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 订阅提醒按钮 -->
+    <view class="subscribe-section" wx:if="{{formData.reminder_time && !isEdit}}">
+      <text class="subscribe-tips">需要点击订阅才能收到提醒通知</text>
+      <button type="primary" plain bindtap="subscribeReminder">订阅提醒</button>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="form-actions">
+      <button form-type="submit" class="btn-primary btn-save">保存备忘</button>
+      <button bindtap="goBack" class="btn-secondary btn-cancel">取消</button>
+    </view>
+  </form>
+</view>

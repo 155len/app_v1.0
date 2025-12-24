@@ -1,0 +1,12 @@
+<view class="dish-card">
+  <image class="dish-image" src="{{dish.image_url}}" mode="aspectFill" />
+  
+  <view class="dish-info">
+    <view class="dish-name">{{dish.name}}</view>
+    <view class="dish-price price">¥{{dish.price}}</view>
+  </view>
+  
+  <view class="dish-actions">
+    <button size="mini" class="btn-add" bindtap="onAddToCart">加入购物车</button>
+  </view>
+</view>

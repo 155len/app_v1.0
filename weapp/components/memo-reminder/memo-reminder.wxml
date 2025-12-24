@@ -1,0 +1,11 @@
+<!-- 备忘录提醒组件 -->
+<view class="reminder-setting">
+  <text class="label">设置提醒</text>
+  <switch checked="{{enabled}}" bindchange="onToggleReminder" />
+</view>
+
+<picker wx:if="{{enabled}}" mode="datetime" value="{{reminderTime}}" bindchange="onTimeChange">
+  <view class="time-picker">
+    {{reminderTime || '选择提醒时间'}} <text class="arrow">▶</text>
+  </view>
+</picker>

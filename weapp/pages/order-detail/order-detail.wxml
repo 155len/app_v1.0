@@ -1,0 +1,45 @@
+<view class="container" wx:if="{{order}}">
+  <!-- 订单信息 -->
+  <view class="order-info card">
+    <view class="info-row">
+      <text class="label">订单号：</text>
+      <text class="value">{{order.order_no}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">下单时间：</text>
+      <text class="value">{{order.create_time}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">订单状态：</text>
+      <text class="value status">{{order.status_text}}</text>
+    </view>
+  </view>
+
+  <!-- 商品明细 -->
+  <view class="order-items card">
+    <view class="card-title">商品明细</view>
+    <view class="item-list">
+      <block wx:for="{{order.items}}" wx:key="id">
+        <view class="item-row">
+          <image class="item-image" src="{{item.dish_info.image_url}}" mode="aspectFill" />
+          <view class="item-info">
+            <view class="item-name">{{item.dish_info.name}}</view>
+            <view class="item-price price">¥{{item.price}}</view>
+            <view class="item-note" wx:if="{{item.note}}">{{item.note}}</view>
+          </view>
+          <view class="item-quantity">x{{item.quantity}}</view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="order-total">
+      <text>合计：</text>
+      <text class="total-amount price">¥{{order.total_amount}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar" wx:if="{{order.status === 'pending'}}">
+    <button class="btn-primary" bindtap="completeOrder">完成订单</button>
+  </view>
+</view>

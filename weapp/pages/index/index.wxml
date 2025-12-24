@@ -1,0 +1,48 @@
+<!-- 搜索栏 -->
+<view class="search-bar" bindtap="goToSearch">
+  <text class="search-icon">🔍</text>
+  <text class="search-text">搜索菜品</text>
+</view>
+
+<!-- 分类标签 -->
+<scroll-view class="category-scroll" scroll-x>
+  <view class="category-item {{currentCategory === 'all' ? 'active' : ''}}" 
+        bindtap="switchCategory" data-category="all">
+    全部
+  </view>
+  <block wx:for="{{categories}}" wx:key="value">
+    <view class="category-item {{currentCategory === item.value ? 'active' : ''}}" 
+          bindtap="switchCategory" data-category="{{item.value}}">
+      {{item.label}}
+    </view>
+  </block>
+</scroll-view>
+
+<!-- 上传按钮 -->
+<view class="upload-btn" bindtap="uploadDish">
+  <text class="upload-icon">+</text>
+  <text>上传菜品</text>
+</view>
+
+<!-- 菜品列表 -->
+<scroll-view class="dish-list" scroll-y bindscrolltolower="loadMore">
+  <view class="dish-grid">
+    <block wx:for="{{dishes}}" wx:key="id">
+      <dish-card dish="{{item}}" bind:add-to-cart="addToCart" />
+    </block>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!dishes.length && !isLoading}}">
+    <text class="empty-icon">🍽️</text>
+    <text class="empty-text">暂无菜品，点击上方上传吧～</text>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+</scroll-view>
+
+<!-- 购物车悬浮球 -->
+<cart-float cart-count="{{cartCount}}" bind:tap="goToCart" />

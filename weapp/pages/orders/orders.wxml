@@ -1,0 +1,31 @@
+<view class="container">
+  <scroll-view scroll-y style="height: 100vh;">
+    <view class="order-list">
+      <block wx:for="{{orders}}" wx:key="id">
+        <view class="order-item" bindtap="goToDetail" data-id="{{item.id}}">
+          <view class="order-header">
+            <text class="order-no">订单号：{{item.order_no}}</text>
+            <text class="order-status">{{item.status_text}}</text>
+          </view>
+          
+          <view class="order-items">
+            <text class="items-summary">{{item.items.length}}件商品</text>
+            <text class="order-amount price">¥{{item.total_amount}}</text>
+          </view>
+          
+          <view class="order-time">{{item.create_time}}</view>
+          
+          <view class="order-actions" wx:if="{{item.status === 'pending'}}">
+            <button class="btn-complete" bindtap="completeOrder" data-id="{{item.id}}" catchtap="stopPropagation">完成订单</button>
+          </view>
+        </view>
+      </block>
+      
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{!orders.length && !isLoading}}">
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无订单记录</text>
+      </view>
+    </scroll-view>
+  </scroll-view>
+</view>

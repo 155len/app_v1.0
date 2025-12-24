@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-header">
+    <open-data type="userAvatarUrl" class="avatar" wx:if="{{!hasUserInfo}}"></open-data>
+    <image wx:else class="avatar" src="{{userInfo.avatar_url}}" mode="aspectFill" />
+    
+    <view class="user-info">
+      <open-data type="userNickName" class="nickname" wx:if="{{!hasUserInfo}}"></open-data>
+      <text wx:else class="nickname">{{userInfo.nickname}}</text>
+      
+      <view class="partner-status" wx:if="{{partner}}">
+        <text class="status-label">已与 </text>
+        <text class="partner-name">{{partner.nickname}}</text>
+        <text class="status-label"> 配对</text>
+      </view>
+      <text wx:else class="partner-status none">未配对</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToPartner">
+      <text class="menu-icon">💕</text>
+      <text class="menu-text">情侣配对</text>
+      <text class="menu-arrow">▶</text>
+    </view>
+    
+    <view class="menu-item" bindtap="goToOrders">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">历史订单</text>
+      <text class="menu-arrow">▶</text>
+    </view>
+    
+    <view class="menu-item" bindtap="goToMemos">
+      <text class="menu-icon">📝</text>
+      <text class="menu-text">我的备忘</text>
+      <text class="menu-arrow">▶</text>
+    </view>
+  </view>
+
+  <!-- 登录/退出 -->
+  <button wx:if="{{!hasUserInfo}}" class="btn-login" bindtap="handleLogin">微信登录</button>
+  <button wx:else class="btn-logout" bindtap="handleLogout">退出登录</button>
+</view>
